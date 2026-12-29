@@ -3,6 +3,20 @@
 **Author:** Jarett Dunn (`@staccoverflow`)  
 **Release:** `v1.0.1` (MIT License; World Bank WDI `2026-12-16` audit; AI-assisted analysis verified directly against official World Bank API JSON extracts)
 
+## Against Their Own Stated Mission
+
+The World Bank says its mission is *"to end extreme poverty and boost shared prosperity on a livable planet"* (and its vision is *"a world free of poverty on a livable planet"*).
+
+For **8 straight years (2017 to 2024)**, its own main public database mixed up US dollars and Somali shillings in one cell for Somalia. Nobody caught it. Because those numbers get rolled into the Bank's summary tables, the mistake broke the tax and spending stats for **the poorest countries on Earth**, including the World Bank's own poorest-country lending group (**IDA-only**, `XI`), **HIPC** (`XE`), **UN Least Developed Countries** (`XL`), **Africa Eastern and Southern** (`ZH`), and **the World** (`1W`).
+
+In plain numbers:
+- Somalia's tax-to-GDP shows up as **43,400% to 61,005%** instead of **about 1.9%** in 2017 (roughly **23,098 times too high**).
+- The **HIPC** debt-relief group looks like its governments spend **1,192%** of everything their economies produce.
+- The **official World tax-to-GDP line** jumped up **2.83 percentage points** in a single year (2016 to 2017, from `13.88%` to `16.71%`). If you average all countries that report tax each year (weighted by economy size), Somalia's bug alone adds **4.57 to 8.11 percentage points** every single year from 2017 to 2024 (**5.78 points per year on average**: `4.57, 5.58, 5.78, 4.92, 5.04, 5.38, 6.86, 8.11`).
+- Any researcher or policymaker who plugs the raw World Bank numbers into a standard chart gets the **exact opposite** of reality: it makes richer countries look like they collect way *less* tax than poorer ones.
+
+*(This measures errors in published World Bank data, not whether internal loan payouts used these exact tables.)*
+
 ## Who Was Misrepresented and How Badly
 
 In the December 16, 2026 World Bank **World Development Indicators (WDI)** release (`https://api.worldbank.org/v2/`), `SOM` `NY.GDP.MKTP.CN` (documented as Somali shillings) is stored in **U.S. dollars** (`CN / CD == 1.000000`, 2017-2024), while `GC.*.CN` are stored in **Somali shillings** (`PA.NUS.FCRF = 23,097.99` SOS/USD in 2017; `null` for 2018-2024). That single World Bank pipeline bug misrepresented:
