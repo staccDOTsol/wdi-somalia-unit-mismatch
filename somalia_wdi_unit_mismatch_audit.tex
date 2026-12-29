@@ -1,0 +1,122 @@
+\documentclass{article}
+\usepackage[journal=JEMS,lang=american]{ems-journal-jems}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\begin{document}
+
+\title{Fiscal capacity, the trade-to-direct-tax transition, and a currency unit-mismatch defect in World Bank fiscal ratios (1995-2025)}
+\titlemark{Tax capacity and WDI fiscal defect}
+
+\emsauthor{1}{
+	\givenname{Jarett}
+	\surname{Dunn}
+	\mrid{}
+	\zblid{}
+	\orcid{}}{J.~Dunn}
+
+\Emsaffil{1}{
+	\pretext{Independent researcher (\texttt{@staccoverflow})}
+	\department{}
+	\organisation{}
+	\rorid{}
+	\address{}
+	\zip{}
+	\city{}
+	\country{}
+	\posttext{}
+	\affemail{}}
+
+\classification[62P20, 91B64]{62F10}
+\keywords{Tax capacity, fiscal development, international trade taxes, sovereign interest burden, data-quality audit, World Bank WDI}
+
+\begin{abstract}
+Besley and Persson (2014) showed that developing countries raise far smaller shares of GDP in taxes than high-income states and rely more heavily on trade duties than on income taxation. Auditing nine fiscal-capacity indicators in the December 16, 2026 World Bank World Development Indicators release across 217 sovereign and territory economies, we replicate the income-tax transition over 1995-2023, quantify the post-2014 rise in sovereign interest burdens, and uncover a severe currency unit-mismatch defect that corrupts five official World Bank aggregates and reverses naive cross-country regressions. Specifically, for Somalia from 2017 through 2024, the local-currency GDP series equals U.S.-dollar GDP identically (ratio 1.000), while local-currency fiscal numerators are reported in Somali shillings (official exchange rate 23,098 per dollar in 2017, missing thereafter). Dividing shillings by dollars inflates Somalia's reported tax-to-GDP ratio to 41,304 to 61,005 percent, revenue excluding grants to 43,438 to 84,106 percent, and expense to 72,847 to 167,203 percent (recovering realistic 2017 levels of 1.88, 1.88, and 3.15 percent once scaled by the exchange rate). This single-country pipeline error contaminates HIPC (up to 1,191.5 percent expense), Africa Eastern and Southern (832.3 percent), IDA-only (779.3 percent), UN LDC (477.8 percent), and World tax-to-GDP (jumping plus 2.83 percentage points in 2016-2017; removing Somalia cuts our GDP-weighted reconstruction by 4.57 to 8.11 percentage points). Uncorrected HC3 regressions flip the Besley-Persson tax slope to minus 616.25 (p equals 0.325); removing Somalia restores plus 1.44 (p equals 0.0049, 141 economies). Across balanced 1995-2000 to 2019-2023 panels, trade taxes fell from 14.84 to 6.98 percent of revenue (57 of 71 fell, p below 10 to the minus 6), income taxes rose from 22.74 to 26.19 percent (p below 0.0001), and interest payments rebounded from 6.98 to 8.62 percent of revenue between 2010-2014 and 2019-2023 (133 economies, p equals 0.0029).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Besley and Persson (2014) asked why developing economies collect markedly less tax revenue as a share of GDP than advanced states and highlighted the shift away from easily taxed border tariffs toward broad-based income taxation as central to state-capacity building \cite{bp2014}. Auditing the December 16, 2026 World Bank World Development Indicators (WDI) fiscal tables \cite{wdi2026} yields two distinct contributions: an updated quantification of the 1995-2023 trade-to-direct-tax transition and post-2014 interest-service squeeze, and a reproducible root-cause diagnosis of a major currency unit-mismatch defect affecting Somalia's published ratios and five official World Bank aggregates. This defect reflects a World Bank data-pipeline unit mismatch rather than fiscal reporting by Somalia itself.
+
+\section{Data and Econometric Specification}
+We extract nine fiscal indicators across 217 non-aggregate economies: tax revenue (\code{GC.TAX.TOTL.GD.ZS}), revenue excluding grants (\code{GC.REV.XGRT.GD.ZS}), and expense (\code{GC.XPN.TOTL.GD.ZS}) as shares of GDP; taxes on income, profits, and capital gains (\code{GC.TAX.YPKG.RV.ZS}), goods and services (\code{GC.TAX.GSRV.RV.ZS}), international trade (\code{GC.TAX.INTT.RV.ZS}), social contributions (\code{GC.REV.SOCL.ZS}), and interest payments (\code{GC.XPN.INTP.RV.ZS}) as shares of revenue; employee compensation (\code{GC.XPN.COMP.ZS}) as a share of expense; plus PPP GDP per capita (\code{NY.GDP.PCAP.PP.KD}). To diagnose anomalies, we also retrieve Somalia's local-currency fiscal numerators (\code{GC.*.CN}), GDP in LCU and USD (\code{NY.GDP.MKTP.CN}, \code{NY.GDP.MKTP.CD}), and official exchange rate (\code{PA.NUS.FCRF}).
+
+For each indicator $Y_i$, we compare 1995-2000 against 2019-2023 country means via paired $t$-tests and fit HC3 cross-sectional regressions:
+\begin{equation}\label{eq:tax}
+Y_i = \alpha + \beta \ln(\mathrm{GDPpc}_i^{\mathrm{PPP}}) + \varepsilon_i,
+\end{equation}
+explicitly contrasting uncorrected raw WDI data against the cleaned sample excluding Somalia (and Sudan 1998-1999, which displays $619.7\%$-$638.7\%$ tax-to-GDP; China's 2005 trade tax print of $-15.84\%$ is also noted).
+
+\section{Somalia Currency-Mismatch Defect and Contaminated Aggregates}
+Table~\ref{tab:som} documents the exact root cause and aggregate blast radius discovered in WDI 2026-12-16.
+
+\begin{table}[t]
+\centering
+\caption{Somalia (\code{SOM}) unit-mismatch ratios (\code{NY.GDP.MKTP.CN}/\code{CD} $= 1.000$ in 2017-2024) and contaminated WDI aggregates. Source: WDI 2026-12-16.}
+\label{tab:som}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Entity / code & Period & Tax / GDP (\%) & Rev.\ / GDP (\%) & Exp.\ / GDP (\%) \\
+\midrule
+\code{SOM} (API raw, 2017) & 2017 & 43,399.93 & 43,437.87 & 72,847.18 \\
+\code{SOM} (FX-corrected, 2017) & 2017 & 1.88 & 1.88 & 3.15 \\
+\code{SOM} (API peak) & 2023-24 & 61,004.93 & 84,106.15 & 167,202.88 \\
+\code{XE} (HIPC) & 2018-20 & 492.51 & 591.56 & 1,191.50 \\
+\code{ZH} (Africa E.\ \& S.) & 2020-24 & 362.91 & 497.83 & 832.30 \\
+\code{XL} (UN LDC) & 2018-21 & 305.27 & 388.64 & 477.81 \\
+\code{XI} (IDA only) & 2018-21 & 293.89 & 365.81 & 779.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The arithmetic match is exact to machine precision across all eight years (2017-2024): Somalia's \code{NY.GDP.MKTP.CN} (supposedly Somali shillings) equals \code{NY.GDP.MKTP.CD} (U.S.\ dollars, $\$7.585$B in 2017 to $\$12.348$B in 2024) with ratio $1.000000$. By contrast, \code{GC.TAX.TOTL.CN}, \code{GC.REV.XGRT.CN}, and \code{GC.XPN.TOTL.CN} are reported in Somali shillings. Dividing each shilling numerator by dollar GDP reproduces the published API ratios identically. Applying Somalia's sole published 2017 official exchange rate (\code{PA.NUS.FCRF} $= 23{,}097.99$ SOS/USD; null for 2018-2024) restores realistic 2017 ratios of $1.88\%$, $1.88\%$, and $3.15\%$ of GDP.
+
+Because Somalia enters weighted regional and global sums directly, Table~\ref{tab:som} shows four multi-country aggregates exceeding $290\%$-$1{,}192\%$ of GDP, plus an abrupt $+2.83$ pp jump in the official \code{1W} World tax-to-GDP series between 2016 ($13.88\%$) and 2017 ($16.71\%$), remaining elevated through 2024 ($17.70\%$). In our exact GDP-weighted reconstruction across all reporting economies, Somalia accounts for $0.00$ pp in 2015-2016 ($13.88\%$, $13.70\%$) but adds $+4.57$ pp in 2017 ($18.50\%$ vs.\ $13.92\%$ clean) up to $+8.11$ pp in 2024 ($21.37\%$ vs.\ $13.26\%$ clean). In HC3 regression \eqref{eq:tax}, leaving Somalia in ($n = 142$) flips the tax-to-GDP slope to $-616.25$ ($\mathrm{SE} = 623.68, p = 0.325$; revenue $-878.55$; expense $-1{,}693.83$); removing Somalia ($n = 141$) restores clean positive state-capacity slopes: tax $+1.44$ ($\mathrm{SE} = 0.50, p = 0.0049, R^2 = 0.064$), revenue $+3.48$ ($p = 3.30 \times 10^{-4}$), and expense $+3.97$ ($p = 3.36 \times 10^{-5}$).
+
+\section{Trade-to-Direct-Tax Transition and Debt-Service Squeeze}
+Table~\ref{tab:taxtr} reports cleaned 2019-2023 income-tier means alongside balanced 1995-2000 to 2019-2023 paired shifts.
+
+\begin{table}[t]
+\centering
+\caption{Cleaned fiscal composition: 2019-2023 income-tier means and 1995-2000 to 2019-2023 paired changes (excl.\ \code{SOM}, \code{SDN} 1998-99). Source: WDI.}
+\label{tab:taxtr}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Indicator & LIC & LMC & UMC & HIC & $n_{\text{pair}}$ & $\Delta$ (pp) & $p$-value \\
+\midrule
+Tax / GDP (\%) & 11.76 & 15.08 & 15.76 & 19.05 & 95 & $+1.02$ & 0.0133 \\
+Expense / GDP (\%) & 14.29 & 22.73 & 27.23 & 35.04 & 90 & $+3.15$ & $4.7{\times}10^{-6}$ \\
+Income tax / rev.\ (\%) & 24.17 & 25.07 & 22.70 & 25.31 & 92 & $+3.45$ & $3.2{\times}10^{-5}$ \\
+Goods \& serv.\ / rev.\ (\%) & 32.09 & 32.23 & 32.94 & 28.73 & 95 & $+1.48$ & 0.198 \\
+Trade tax / rev.\ (\%) & 10.87 & 9.72 & 6.63 & 3.26 & 71 & $-7.86$ & $1.7{\times}10^{-7}$ \\
+Interest / rev.\ (\%) & 8.06 & 11.60 & 10.31 & 5.13 & 91 & $-4.00$ & 0.0020 \\
+Social contrib.\ / rev.\ (\%) & 4.41 & 6.56 & 15.76 & 26.96 & 62 & $+0.74$ & 0.253 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:taxtr} confirms Besley and Persson (2014) quantitatively: cleaned tax-to-GDP climbs monotonically from $11.76\%$ (LIC, $n = 12$) to $19.05\%$ (HIC, $n = 54$), while social contributions soar from $4.41\%$ to $26.96\%$ of revenue and public-sector wage shares (\code{GC.XPN.COMP.ZS}) fall from $39.14\%$ to $19.70\%$ of expense. Over 1995-2023, international trade taxes more than halved ($14.84\%$ to $6.98\%$ of revenue, $57/71$ fell, $p = 1.72 \times 10^{-7}$; HC3 slope on $\ln\mathrm{GDPpc}$ equals $-2.58, p = 2.49 \times 10^{-8}, R^2 = 0.155$), replaced primarily by direct income taxation ($22.74\%$ to $26.19\%, 59/92$ rose, $p = 3.16 \times 10^{-5}$) while goods-and-services shares held steady ($p = 0.198$). Finally, although interest payments fell relative to late-1990s peaks ($12.72\%$ to $8.72\%$), over the more recent 2010-2014 to 2019-2023 window ($n = 133$) debt-service burdens \emph{rebounded} significantly from $6.98\%$ to $8.62\%$ of revenue ($+1.63$ pp, $78/133$ rose, $p = 0.00294$), led by Sri Lanka ($69.62\%$), Ghana ($39.66\%$), India ($33.98\%$), Zambia ($32.68\%$), Lebanon ($28.47\%$), Brazil ($27.94\%$), Bahrain ($27.07\%$), and Malawi ($24.86\%$).
+
+\section{Limitations, Data Availability, and Disclosure}
+Three caveats apply. First, WDI Government Finance Statistics reflect \emph{central} government accounts rather than consolidated general government, understating tax-to-GDP in federal states (e.g., United States, Germany, India). Second, Somalia's official exchange rate is missing in WDI after 2017, preventing exact post-2017 rescaling of Somalia's fiscal ratios without external IMF series. Third, automated anomaly screens flag non-obvious denominator errors (such as Somalia 2017-2024 and Sudan 1998-1999) but cannot detect subtler reporting omissions in smaller states. Diagnostic World Bank API snapshots, summary results JSON, and the pure-Python verification script are published openly under MIT license at \url{https://github.com/staccDOTsol/wdi-somalia-unit-mismatch}. Prepared with AI assistance; numerical claims checked directly against live World Bank API JSON extracts.
+
+\begin{thebibliography}{9}
+\bibitem{bp2014}
+T.~Besley and T.~Persson,
+Why do developing countries tax so little?,
+\textit{Journal of Economic Perspectives} \textbf{28} (2014), no.~4, 99-120.
+
+\bibitem{wdi2026}
+World Bank,
+World Development Indicators (release 2026-12-16): Central Government Fiscal Indicators, Exchange Rates, and GDP (\code{GC.TAX.TOTL.GD.ZS}, \code{GC.REV.XGRT.GD.ZS}, \code{GC.XPN.TOTL.GD.ZS}, \code{GC.TAX.YPKG.RV.ZS}, \code{GC.TAX.GSRV.RV.ZS}, \code{GC.TAX.INTT.RV.ZS}, \code{GC.REV.SOCL.ZS}, \code{GC.XPN.INTP.RV.ZS}, \code{GC.XPN.COMP.ZS}, \code{PA.NUS.FCRF}),
+\url{https://api.worldbank.org/v2/}.
+\end{thebibliography}
+
+\end{document}
