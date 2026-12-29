@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # World Bank silently broke 5 global tax aggregates for 8 years with a currency unit bug.
 
 **Author:** Jarett Dunn (`@staccoverflow`)  
