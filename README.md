@@ -1,21 +1,38 @@
 # World Bank silently broke 5 global tax aggregates for 8 years with a currency unit bug.
 
 **Author:** Jarett Dunn (`@staccoverflow`)  
-**Release:** `v1.0.1` (MIT License; World Bank WDI `2026-12-16` audit; AI-assisted analysis verified directly against official World Bank API JSON extracts)
+**Release:** `v1.1.0` (MIT License; World Bank WDI `2026-12-16` exhaustive bloom across `217` countries, `79` aggregates, and ALL `8` `GC.*.GD.ZS` fiscal indicators; AI-assisted analysis verified directly against live `api.worldbank.org/v2`)
 
 ## Against Their Own Stated Mission
 
 The World Bank says its mission is *"to end extreme poverty and boost shared prosperity on a livable planet"* (and its vision is *"a world free of poverty on a livable planet"*).
 
-For **8 straight years (2017 to 2024)**, its own main public database mixed up US dollars and Somali shillings in one cell for Somalia. Nobody caught it. Because those numbers get rolled into the Bank's summary tables, the mistake broke the tax and spending stats for **the poorest countries on Earth**, including the World Bank's own poorest-country lending group (**IDA-only**, `XI`), **HIPC** (`XE`), **UN Least Developed Countries** (`XL`), **Africa Eastern and Southern** (`ZH`), and **the World** (`1W`).
+Its flagship **World Bank Group Scorecard & `IDA21` KPI** tracks: *"Countries with tax revenues-to-GDP ratio **at or below 15%** (incl. social contributions) that have increased collections, considering equity."*
 
-In plain numbers:
-- Somalia's tax-to-GDP shows up as **43,400% to 61,005%** instead of **about 1.9%** in 2017 (roughly **23,098 times too high**).
-- The **HIPC** debt-relief group looks like its governments spend **1,192%** of everything their economies produce.
-- The **official World tax-to-GDP line** jumped up **2.83 percentage points** in a single year (2016 to 2017, from `13.88%` to `16.71%`). If you average all countries that report tax each year (weighted by economy size), Somalia's bug alone adds **4.57 to 8.11 percentage points** every single year from 2017 to 2024 (**5.78 points per year on average**: `4.57, 5.58, 5.78, 4.92, 5.04, 5.38, 6.86, 8.11`).
-- Any researcher or policymaker who plugs the raw World Bank numbers into a standard chart gets the **exact opposite** of reality: it makes richer countries look like they collect way *less* tax than poorer ones.
+For **8 straight years (2017 to 2024)**, its own main public database mixed up US dollars and Somali shillings in one cell for Somalia (`CN/CD = 1.000000`). That mistake poisoned **ALL 8 of 8** `GC.*.GD.ZS` fiscal-to-GDP indicators in WDI and **7 official multi-country aggregates**, including making **all three believable global/borrower lines magically jump from *below* `15%` in 2016 to *above* `15%` in 2017**:
 
-*(This measures errors in published World Bank data, not whether internal loan payouts used these exact tables.)*
+- **Low & middle income (`XO`/`LMY`):** `11.27%` (`2016`) -> **`19.15%` (`2017`, `+7.87 pp` / +70%)** -> **`23.64%` (`2024`)**.
+- **IDA & IBRD total (`ZT`/`IBT`, all World Bank borrowers):** `11.41%` (`2016`) -> **`18.43%` (`2017`, `+7.01 pp` / +61%)** -> **`22.25%` (`2024`)**.
+- **World (`1W`/`WLD`):** tax `13.88%` (`2016`) -> **`16.71%` (`2017`, `+2.83 pp`)** -> **`17.70%` (`2024`)**; spending `26.55%` -> **`30.96%` (`+4.40 pp`)** -> **`42.77%` (`2020`)**. *(In our reporting-country GDP-weighted reconstruction, `SOM` adds `+4.57` to `+8.11 pp` every year, mean `+5.78 pp/yr`.)*
+- **Four extreme blocs** (impossible ratios): `XE` HIPC, `ZH` Africa E.&S. (up to **`+2,117.78%` / `-2,096.02%`**!), `XL` UN LDCs, `XI` IDA-only.
+- **Somalia central government debt (`GC.DOD.TOTL.GD.ZS`):** **`1,220,628.25%` of GDP (`2021`)**, `1,152,868.43%` (`2022`), `345,062.79%` (`2024`).
+
+**Second distinct currency-redenomination bug found by blooming (`Sudan`, `SDN`, `1998-1999`):** `GC.*.CN` uses old Sudanese pounds (`100x` larger than `NY.GDP.MKTP.CN`), producing **`619.7%`-`638.7%` tax/GDP**, **`799.0%` rev/GDP**, **`759.0%` spending/GDP**, **`865.9%` debt/GDP**, and dragging **`ZH` (Africa E.&S.) `1999` tax/GDP to `73.23%`** (vs `20.57%` in `2001`) and **`1W` `1998-1999` up ~`+0.9 pp` (`15.18% -> 16.08% / 16.12%`)**.
+
+*(Caveat: `IDA21`/Scorecard tracks country-level counts incl. social contributions, not the `LMY`/`IBT`/`WLD` aggregate lines directly. Also flagged in the bloom: Namibia `GC.DOD.TOTL.GD.ZS` drops `117.52% (2007) -> 1.10% (2008) -> -1.17% (2012)` and China 2005 trade tax prints `-15.84%`.)*
+
+## Full `8 / 8` Somalia `GC.*.GD.ZS` Blast Radius (`2017-2024`)
+
+| Indicator | Name | `SOM` Peak | Worst Corrupted Aggregate(s) |
+|---|---|---:|---|
+| `GC.DOD.TOTL.GD.ZS` | Central gov. debt (% GDP) | **`1,220,628.25%`** (`2021`) | (not aggregated into `XE`/`ZH`/`1W`) |
+| `GC.NLD.TOTL.GD.ZS` | Net lending / borrowing | **`+413,116.40%`** (`2023`) | `ZH` `+2,117.78%`, `XL` `-137.46%`, `XI` `-132.14%` |
+| `GC.LBL.TOTL.GD.ZS` | Net liabilities | **`-408,844.85%`** (`2023`) | `ZH` `-2,096.02%`, `XL` `+103.48%`, `XI` `+101.49%` |
+| `GC.XPN.TOTL.GD.ZS` | Expense (% GDP) | **`167,202.88%`** (`2023`) | `XE` `1,191.50%`, `ZH` `832.30%`, `XI` `779.34%`, `XL` `477.81%`, `1W` `+4.40 pp` (`42.77%` peak) |
+| `GC.REV.XGRT.GD.ZS` | Revenue excl. grants | **`84,106.15%`** (`2024`) | `XE` `591.56%`, `ZH` `497.83%`, `XL` `388.64%`, `XI` `365.81%`, `XO` `+7.73 pp`, `ZT` `+6.84 pp`, `1W` `+2.81 pp` |
+| `GC.TAX.TOTL.GD.ZS` | Tax revenue (% GDP) | **`61,004.93%`** (`2024`) | `XE` `492.51%`, `ZH` `362.91%`, `XL` `305.27%`, `XI` `293.89%`, `XO` `+7.87 pp`, `ZT` `+7.01 pp`, `1W` `+2.83 pp` |
+| `GC.AST.TOTL.GD.ZS` | Financial assets | **`+11,179.55%`** (`2022`) | `ZH` `55.26%`, `XI` `39.04%`, `XL` `36.37%` |
+| `GC.NFN.TOTL.GD.ZS` | Nonfinancial assets | **`+6,494.20%`** (`2024`) | `XE` `48.19%`, `ZH` `39.05%`, `XL` `36.21%`, `XI` `32.97%` |
 
 ## Who Was Misrepresented and How Badly
 
