@@ -1,7 +1,21 @@
 # World Bank silently broke 5 global tax aggregates for 8 years with a currency unit bug.
 
 **Author:** Jarett Dunn (`@staccoverflow`)  
-**Release:** `v1.1.0` (MIT License; World Bank WDI `2026-12-16` exhaustive bloom across `217` countries, `79` aggregates, and ALL `8` `GC.*.GD.ZS` fiscal indicators; AI-assisted analysis verified directly against live `api.worldbank.org/v2`)
+**Release:** `v1.1.1` (MIT License; World Bank WDI `2026-12-16` exhaustive bloom across `217` countries, `79` aggregates, and ALL `8` `GC.*.GD.ZS` fiscal indicators; AI-assisted analysis verified directly against live `api.worldbank.org/v2`)
+
+## Who Funded the World Bank Over the Affected Years (2017-2024)
+
+The bug sat live in WDI across **four IDA replenishment cycles (FY2018 to FY2028)** totaling **$350B+ in financing commitments** and **~$97.9B in direct donor cash pledges** (mostly from the same major shareholder countries):
+
+| Cycle | Period | Direct Donor Pledges | Total Financing Package | Notes |
+|---|---|---:|---:|---|
+| **`IDA18`** | FY2018-FY2020 (Jul 2017 - Jun 2020) | ~**$27.2B** | **$75B** | First cycle tapping AAA bond markets alongside donor cash |
+| **`IDA19`** | FY2021-FY2023 (accelerated for COVID-19) | ~**$23.5B** | **$82B** | Shortened window; $11B carryover into IDA20 |
+| **`IDA20`** | FY2023-FY2025 (advanced 1 year) | ~**$23.5B** | **$93B** ($97.4B final) | US ~$3.5B, Japan >$3.4B |
+| **`IDA21`** | FY2026-FY2028 (finalized Dec 2024) | **$23.7B** (59 countries) | **$100B** ($99.9B) | Top 5 donors ~59% of cash pool; UK £1.98B (+40%) |
+| **Sum (IDA18-21)** | **FY2018-FY2028 (covers 2017-2024)** | **~$97.9B** | **$350B+** (~$354.4B final) | Leveraged ~4:1 via bonds, reflows, and internal funds |
+
+**IBRD shareholders (voting power, de facto control):** United States **~15.98%** (veto on 85% supermajority votes), Japan **~6.84%-7.0%**, China **~5.75%-6.05%**, Germany **~4.09%**, France **~3.75%**, United Kingdom **~3.75%** (approximate; shifts slightly with capital subscriptions and FX).
 
 ## Against Their Own Stated Mission
 
