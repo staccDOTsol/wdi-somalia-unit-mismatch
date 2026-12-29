@@ -1,7 +1,7 @@
 # World Bank silently broke 5 global tax aggregates for 8 years with a currency unit bug.
 
 **Author:** Jarett Dunn (`@staccoverflow`)  
-**Release:** `v1.1.1` (MIT License; World Bank WDI `2026-12-16` exhaustive bloom across `217` countries, `79` aggregates, and ALL `8` `GC.*.GD.ZS` fiscal indicators; AI-assisted analysis verified directly against live `api.worldbank.org/v2`)
+**Release:** `v1.1.2` (MIT License; World Bank WDI `2026-12-16` exhaustive bloom across `217` countries, `79` aggregates, and ALL `8` `GC.*.GD.ZS` fiscal indicators; AI-assisted analysis verified directly against live `api.worldbank.org/v2`)
 
 ## Who Funded the World Bank Over the Affected Years (2017-2024)
 
@@ -16,6 +16,11 @@ The bug sat live in WDI across **four IDA replenishment cycles (FY2018 to FY2028
 | **Sum (IDA18-21)** | **FY2018-FY2028 (covers 2017-2024)** | **~$97.9B** | **$350B+** (~$354.4B final) | Leveraged ~4:1 via bonds, reflows, and internal funds |
 
 **IBRD shareholders (voting power, de facto control):** United States **~15.98%** (veto on 85% supermajority votes), Japan **~6.84%-7.0%**, China **~5.75%-6.05%**, Germany **~4.09%**, France **~3.75%**, United Kingdom **~3.75%** (approximate; shifts slightly with capital subscriptions and FX).
+
+**TL;DR (what the bug does to the story, no intent implied):** This looks like a pure currency-unit pipeline mistake, not deliberate manipulation. Still, it flips the headline optics in a way that matters to the **59 donor countries** putting up **~$97.9B** in cash:
+- **If a reader judges by *need* ("low tax revenue = needs aid"):** The bug pushed aggregate tax/GDP **up**, making developing countries look **less needy** than they actually are (not more).
+- **If a reader judges by *results* ("did borrowers clear the 15% tax bar?"):** Every believable aggregate line jumped from **below 15% (2016)** to **above 15% (2017)** (`XO`/`LMY` `+7.87 pp` / +70%, `ZT`/`IBT` `+7.01 pp` / +61%, `1W` `+2.83 pp`), making the World Bank's borrower tax trend look far **more successful** across the same window (`IDA18`-`IDA21`) when donors approved **$350B+**.
+- **What we cannot prove:** We have **no** evidence that any donor dollar (`$Z`) was actually added because of these specific broken aggregate lines (official IDA allocation formulas use country-level GNI/CPIA and separate revenue datasets incl. social contributions). The circumstantial issue is strictly **unverified headline/KPI distortion**: anyone citing raw WDI tax aggregates saw a fake `+61%` to `+70%` one-year win instead of the real series.
 
 ## Against Their Own Stated Mission
 
