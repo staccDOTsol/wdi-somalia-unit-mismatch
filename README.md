@@ -1,33 +1,23 @@
 # World Bank silently broke 5 global tax aggregates for 8 years with a currency unit bug.
 
 **Author:** Jarett Dunn (`@staccoverflow`)  
-**Release:** `v1.0.0` (MIT License; World Bank WDI `2026-12-16` audit; AI-assisted analysis verified directly against official World Bank API JSON extracts)
+**Release:** `v1.0.1` (MIT License; World Bank WDI `2026-12-16` audit; AI-assisted analysis verified directly against official World Bank API JSON extracts)
 
-## What Is Broken (Data-Pipeline Bug, Not Somalia)
+## Who Was Misrepresented and How Badly
 
-In the December 16, 2026 World Bank **World Development Indicators (WDI)** release (`https://api.worldbank.org/v2/`), Somalia (`SOM`) has a **unit mismatch between GDP and fiscal numerators** for every year from **2017 through 2024**:
+In the December 16, 2026 World Bank **World Development Indicators (WDI)** release (`https://api.worldbank.org/v2/`), `SOM` `NY.GDP.MKTP.CN` (documented as Somali shillings) is stored in **U.S. dollars** (`CN / CD == 1.000000`, 2017-2024), while `GC.*.CN` are stored in **Somali shillings** (`PA.NUS.FCRF = 23,097.99` SOS/USD in 2017; `null` for 2018-2024). That single World Bank pipeline bug misrepresented:
 
-- `NY.GDP.MKTP.CN` (documented as current **local currency**, Somali shillings) is stored identically in **current U.S. dollars** (`NY.GDP.MKTP.CN / NY.GDP.MKTP.CD == 1.000000` for 2017-2024, `$7.585B` in 2017 to `$12.348B` in 2024).
-- `GC.TAX.TOTL.CN`, `GC.REV.XGRT.CN`, and `GC.XPN.TOTL.CN` are stored in **Somali shillings** (`PA.NUS.FCRF = 23,097.99` SOS/USD in 2017; `null` for 2018-2024).
-- Dividing shilling numerators by dollar GDP produces impossible ratios in the published API and contaminates five official World Bank aggregates as well as cross-country regressions.
+| Who | Period | Published Wrong Number | Real / Clean Comparison |
+|---|---:|---|---|
+| **Somalia (`SOM`)** | 2017-2024 | Tax `43,399.93%` -> `61,004.93%`, Rev `43,437.87%` -> `84,106.15%`, Exp `72,847.18%` -> `167,202.88%` | 2017 FX-corrected: **`1.88%` / `1.88%` / `3.15%`** (`23,098x` inflation) |
+| **HIPC (`XE`)** | 2018-2020 | Tax `492.51%`, Rev `591.56%`, Exp `1,191.50%` of GDP | Should be ~`10%-30%` range |
+| **Africa E. & S. (`ZH`)** | 2020-2024 | Tax `362.91%`, Rev `497.83%`, Exp `832.30%` of GDP | Should be ~`10%-30%` range |
+| **UN LDCs (`XL`)** | 2018-2021 | Tax `305.27%`, Rev `388.64%`, Exp `477.81%` of GDP | Should be ~`10%-30%` range |
+| **IDA-only (`XI`)** | 2018-2021 | Tax `293.89%`, Rev `365.81%`, Exp `779.34%` of GDP | Should be ~`10%-30%` range |
+| **The World (`1W`)** | 2016-2024 | Official `1W` tax/GDP jumps **`+2.83 pp`** (`13.88%` -> `16.71%`; `17.70%` in 2024) | Removing `SOM` cuts our GDP-weighted reconstruction by **`4.57`-`8.11 pp`** |
+| **Cross-country regressions** | Raw WDI | Tax-vs-`ln(GDPpc)` HC3 slope **`-616.25`** (`p = 0.325`, rev `-878.55`, exp `-1,693.83`) | Clean (`n = 141`): **`+1.44`** (`p = 0.0049`) |
 
-| Entity / Code | Period | Tax / GDP (%) | Rev. / GDP (%) | Exp. / GDP (%) |
-|---|---:|---:|---:|---:|
-| `SOM` (API raw, 2017) | 2017 | 43,399.93 | 43,437.87 | 72,847.18 |
-| `SOM` (FX-corrected, 2017) | 2017 | 1.88 | 1.88 | 3.15 |
-| `SOM` (API peak) | 2023-24 | 61,004.93 | 84,106.15 | 167,202.88 |
-| `XE` (HIPC) | 2018-20 | 492.51 | 591.56 | 1,191.50 |
-| `ZH` (Africa E. & S.) | 2020-24 | 362.91 | 497.83 | 832.30 |
-| `XL` (UN LDC) | 2018-21 | 305.27 | 388.64 | 477.81 |
-| `XI` (IDA only) | 2018-21 | 293.89 | 365.81 | 779.34 |
-
-- Official `1W` (World) `GC.TAX.TOTL.GD.ZS` jumps **`+2.83 pp`** between 2016 (`13.88%`) and 2017 (`16.71%`), remaining elevated through 2024 (`17.70%`). In our exact GDP-weighted reconstruction, removing `SOM` lowers global tax/GDP by `4.57` to `8.11 pp`.
-- Uncorrected HC3 regression of tax/GDP on `ln(GDPpc PPP)` flips the Besley-Persson slope to **`-616.25`** (`SE = 623.68, p = 0.325, n = 142`); excluding `SOM` restores **`+1.44`** (`SE = 0.50, p = 0.0049, n = 141`).
-- Also noted in the paper: Sudan (`SDN`) 1998-1999 shows `619.7%-638.7%` tax/GDP, and China 2005 prints `-15.84%` trade tax share.
-
-## Note
-
-This defect is strictly a **World Bank WDI data-pipeline currency-conversion error** and reflects in no way on Somalia or Somali fiscal reporting. Fixing it restores realistic ratios for Somalia and cleans five global/regional aggregates used in development economics and policy research.
+Also noted in the paper: Sudan (`SDN`) 1998-1999 shows `619.7%-638.7%` tax/GDP, and China 2005 prints `-15.84%` trade tax share.
 
 ## Reproduce
 
